@@ -34,6 +34,8 @@ h2{font-size:1.75rem;letter-spacing:-.02em;margin-bottom:22px}
 .alt{background:var(--soft)}
 ul.check{list-style:none}ul.check li{padding:7px 0 7px 30px;position:relative}
 ul.check li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+ul.no li:before{content:"✕";color:#b4505a}
+.shots{display:grid;gap:22px}.shots figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.shots img{display:block;width:100%;height:auto}.shots figcaption{padding:12px 16px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
 .prompt{font-family:ui-monospace,Consolas,monospace;font-size:.9rem;background:#0f1b2d;color:#d9e6f5;border-radius:12px;padding:18px;margin-top:10px;white-space:pre-wrap}
 .buy{text-align:center;padding:64px 0;background:var(--navy);color:#fff}
 .buy h2{color:#fff}.buy p{color:#c9d6e6;margin-bottom:24px}
@@ -48,7 +50,7 @@ footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <span class="tag">Para Product Owners y Product Managers · En español</span>
 <h1>Deja de empezar cada PRD, historia y roadmap desde una hoja en blanco.</h1>
 <p class="lead">El <b>Kit Copiloto PO</b> junta 60 prompts de IA pensados para el día a día de producto con 6 plantillas listas para usar. Úsalo con ChatGPT, Claude, Gemini o Copilot y dedica tu tiempo a decidir, no a dar formato.</p>
-<a class="btn" href="https://buy.stripe.com/28E4gAdae8XabHF0rWdUY00">Quiero el kit por MXN $299</a>
+<a class="btn" href="https://buy.stripe.com/28E4gAdae8XabHF0rWdUY00">Quiero el kit por MXN $299</a> <a href="#muestra" style="margin-left:14px;color:var(--navy);font-weight:600">Ver muestra gratis ↓</a>
 <p class="price">Pago único · <b>MXN $299</b> · Descarga inmediata · Pago seguro con Stripe · <b>Garantía de 7 días: si no te sirve, te devolvemos tu dinero</b></p>
 </div></div>
 
@@ -65,10 +67,29 @@ footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <p style="margin-top:18px;color:var(--muted)">Además: ceremonias (refinamiento, review, retro), mapa de stakeholders, actualización semanal y release notes. Todo en <b>Word, Markdown (se importa a Notion o Confluence), PDF y Excel</b>.</p>
 </div></section>
 
-<section class="alt"><div class="wrap">
-<h2>Un ejemplo de lo que vas a encontrar</h2>
-<p>Prompt 22, para cuando una historia no cabe en el sprint:</p>
+<section class="alt" id="muestra"><div class="wrap">
+<h2>Muestra gratis: 5 prompts tal como vienen en el kit</h2>
+<p>Cópialos y pruébalos hoy en tu IA. Reemplaza lo que está entre [corchetes].</p>
+<p style="margin-top:14px"><b>Prompt 0 · Contexto inicial</b> (empieza cada sesión con este):</p>
+<div class="prompt">Actúa como un Product Owner senior con experiencia en [industria]. Mi producto es [descripción], para [usuario objetivo], y el objetivo de este trimestre es [objetivo]. Mi equipo tiene [n] desarrolladores y trabajamos en sprints de [n] semanas. Hazme preguntas si te falta contexto antes de responder.</div>
+<p style="margin-top:14px"><b>Prompt 3 · Discovery</b></p>
+<div class="prompt">Revisa estas preguntas de entrevista y dime cuáles son sesgadas o inducen la respuesta. Reescríbelas: [preguntas].</div>
+<p style="margin-top:14px"><b>Prompt 16 · Estrategia</b></p>
+<div class="prompt">Revisa estos OKRs y dime cuáles son en realidad tareas o métricas de vanidad. Reescríbelos: [OKRs].</div>
+<p style="margin-top:14px"><b>Prompt 22 · Backlog</b></p>
 <div class="prompt">Esta historia es demasiado grande. Divídela en historias más pequeñas que entreguen valor por separado, usando técnicas de división (flujo, regla de negocio, datos): [historia].</div>
+<p style="margin-top:14px"><b>Prompt 53 · Stakeholders</b></p>
+<div class="prompt">Ayúdame a decir que no a [pedido] de [stakeholder] de forma clara y respetuosa, ofreciendo una alternativa.</div>
+<p style="margin-top:22px"><a class="btn" style="background:#fff;color:var(--navy);border:2px solid var(--navy)" href="muestra-kit/Kit-Copiloto-PO-muestra-gratis.pdf" download>Descargar muestra en PDF (3 páginas, sin pedir correo)</a></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Así se ven las plantillas</h2>
+<div class="shots">
+<figure><img src="muestra-kit/captura-prd.jpg" loading="lazy" alt="Primera página de la plantilla de PRD: datos de la iniciativa, problema, evidencia, objetivo y métrica de éxito, usuarios y alcance"><figcaption>PRD: del problema a la métrica de éxito, sección por sección.</figcaption></figure>
+<figure><img src="muestra-kit/captura-historia.jpg" loading="lazy" alt="Plantilla de historia de usuario con formato Como, quiero, para y criterios de aceptación en Gherkin: Dado, Cuando, Entonces"><figcaption>Historia de usuario con criterios en Gherkin (Dado / Cuando / Entonces).</figcaption></figure>
+<figure><img src="muestra-kit/captura-rice.jpg" loading="lazy" alt="Priorizador RICE en Excel con cuatro iniciativas de ejemplo, su puntaje y ranking calculados, y el roadmap Ahora, Próximo y Después armado automáticamente"><figcaption>Priorizador RICE en Excel: escribes tus datos y el ranking y el roadmap salen solos (datos de ejemplo).</figcaption></figure>
+</div>
 </div></section>
 
 <section><div class="wrap">
@@ -79,6 +100,12 @@ footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <li>Quieres que tu equipo trabaje con el mismo formato de PRD, historias y priorización.</li>
 <li>Te estás preparando para entrevistas de producto y quieres ordenar tu caja de herramientas.</li>
 </ul>
+<h2 style="margin-top:34px">No es para ti si...</h2>
+<ul class="check no">
+<li>Buscas un curso con videos o acompañamiento: esto son prompts y plantillas para usar por tu cuenta.</li>
+<li>Esperas que la IA haga tu trabajo sin revisar: los prompts te ahorran tiempo, pero el criterio sigue siendo tuyo.</li>
+<li>Ya tienes plantillas de PRD, historias y priorización que tu equipo usa y le funcionan.</li>
+</ul>
 <p style="margin-top:18px;color:var(--muted)">Creado por un Product Owner senior con más de 9 años liderando productos digitales en retail, banca y fintech en Latinoamérica.</p>
 </div></section>
 
@@ -88,17 +115,18 @@ footer{padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
 <a class="btn" href="https://buy.stripe.com/28E4gAdae8XabHF0rWdUY00">Comprar por MXN $299</a>
 <p style="margin-top:16px;font-size:.9rem">Pago seguro con Stripe. Recibes el enlace de descarga apenas termina el pago. Si no se abre, escríbenos a <a href="mailto:fabmunozq@gmail.com" style="color:inherit">fabmunozq@gmail.com</a> y te lo enviamos el mismo día.</p>
 <p style="margin-top:8px;font-size:.9rem"><b>Garantía de 7 días:</b> si el kit no te sirve, escríbenos dentro de los 7 días siguientes a tu compra y te devolvemos el 100%, sin preguntas.</p>
-<p style="margin-top:8px;font-size:.9rem">¿Tu tarjeta no pasó o prefieres PayPal? También puedes comprarlo en <a href="https://fabmunoz.gumroad.com/l/kit-copiloto-po" style="color:inherit;font-weight:700">Gumroad</a> (te llega por correo).</p>
+<p style="margin-top:8px;font-size:.9rem">¿Tu tarjeta no pasó o prefieres pagar en una plataforma que ya conoces? También está en <a href="https://fabmunoz.gumroad.com/l/kit-copiloto-po" style="color:inherit;font-weight:700">Gumroad</a> (acepta PayPal; te llega por correo) y en <a href="https://pay.hotmart.com/G109031566R" style="color:inherit;font-weight:700">Hotmart</a> (garantía de 15 días de Hotmart).</p>
 </div></div>
 
 <section><div class="wrap">
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Cómo recibo el kit?</summary><p>Al terminar el pago te llevamos a la página de descarga. Guarda el archivo .zip; ahí está todo.</p></details>
+<details><summary>¿En qué formato llega?</summary><p>Un archivo .zip con la guía de 60 prompts en PDF, 5 plantillas en Word y en Markdown (se importan a Notion o Confluence) y el priorizador RICE en Excel (también abre en Google Sheets).</p></details>
+<details><summary>¿Cómo lo recibo?</summary><p>Al terminar el pago te llevamos a la página de descarga. Guarda el .zip; ahí está todo. Si algo falla, escríbenos a fabmunozq@gmail.com con el correo con el que pagaste y te lo enviamos el mismo día.</p></details>
+<details><summary>¿Sirve si soy nuevo en producto?</summary><p>Sí. Cada plantilla trae un "Cómo usarlo" y ejemplos, y los prompts te ayudan a entender qué preguntar. Si ya tienes experiencia, te ahorra el tiempo de armar todo desde cero.</p></details>
+<details><summary>¿Sirve con ChatGPT, Claude o Gemini?</summary><p>Sí, con cualquiera, incluso en sus versiones gratuitas. También con Copilot. No pegues datos confidenciales de tu empresa en herramientas que tu organización no haya aprobado.</p></details>
+<details><summary>¿Puedo pagar con PayPal o en otra plataforma?</summary><p>Sí. Aquí pagas con tarjeta de crédito o débito de cualquier país a través de Stripe (el cobro es en pesos mexicanos y tu banco hace la conversión, por ejemplo desde pesos chilenos). Si prefieres PayPal, cómpralo en <a href="https://fabmunoz.gumroad.com/l/kit-copiloto-po">Gumroad</a>; también está en <a href="https://pay.hotmart.com/G109031566R">Hotmart</a>.</p></details>
+<details><summary>¿Y si no me sirve?</summary><p>Tienes 7 días de garantía: si no te sirve, escríbenos a fabmunozq@gmail.com dentro de los 7 días naturales siguientes a tu compra y te devolvemos el 100%, sin preguntas. Si compraste en Hotmart o Gumroad, aplica la política de esa plataforma.</p></details>
 <details><summary>¿Sirve si mi equipo no usa Scrum?</summary><p>Sí. Las plantillas de PRD, discovery, OKRs y priorización sirven con cualquier forma de trabajo. Las de ceremonias son útiles si trabajan por sprints.</p></details>
-<details><summary>¿Qué herramienta de IA necesito?</summary><p>Cualquiera: ChatGPT, Claude, Gemini o Copilot, incluso en sus versiones gratuitas.</p></details>
-<details><summary>¿Puedo pagar desde fuera de México?</summary><p>Sí, con tarjeta de crédito o débito de cualquier país. El cobro se hace en pesos mexicanos y tu banco hace la conversión.</p></details>
-<details><summary>¿Y si no me sirve?</summary><p>Tienes 7 días de garantía. Escríbenos a fabmunozq@gmail.com con el correo con el que pagaste y te devolvemos el 100% de tu pago, sin tener que explicar por qué.</p></details>
-<details><summary>¿Y si tengo un problema con la descarga?</summary><p>Escríbenos a fabmunozq@gmail.com con el correo con el que pagaste y te lo enviamos.</p></details>
 </div></section>
 
 <footer>© 2026 Producto Claro · Ciudad de México · <a href="politicas.html" style="color:inherit">Términos, reembolsos y privacidad</a> · Contacto: fabmunozq@gmail.com</footer>
