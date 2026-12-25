@@ -1,4 +1,4 @@
-/* Producto Claro · paso de correo antes de pagar (P1b, 23-dic-2026).
+/* Producto Claro · paso de correo antes de pagar (P1b, 23-dic-2026) + oferta de regreso VUELVE15 (P1c, 24-dic-2026).
    Al hacer clic en un botón de pago de Stripe se pide el correo (y, opcional, el boletín),
    se guarda en un Google Form y se sigue al pago con el correo precargado.
    Si el registro falla, se sigue al pago igual. */
@@ -79,7 +79,111 @@
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var href = a.getAttribute('href');
     var id = href.split('/').pop().split('?')[0];
+    guardar('pc_inicio_' + id, String(Date.now()));
     e.preventDefault();
+    cerrarOferta();
     abrir(href, PRODUCTOS[id] || id);
   });
+
+  /* ---------- P1c (24-dic-2026): oferta de regreso VUELVE15 + intención de salida ----------
+     - Si la persona inició una compra y vuelve a la página sin haber comprado: barra amable arriba.
+     - Intención de salida (mouse hacia arriba en computadora; en celular, volver a la pestaña tras 30 s
+       o subir rápido después de leer): un aviso UNA sola vez por visitante.
+     - La página de gracias marca pc_compro_<id> y ya no se muestra nada.
+     - Sin contadores ni urgencia falsa. Garantía de 7 días visible. */
+  var ALT = {
+    '28E4gAdae8XabHF0rWdUY00': { g: 'https://fabmunoz.gumroad.com/l/kit-copiloto-po', h: 'https://pay.hotmart.com/G109031566R' },
+    '14A8wQ4DIddq8vtb6AdUY01': { g: 'https://fabmunoz.gumroad.com/l/quincena', h: 'https://pay.hotmart.com/G109067256O' },
+    '4gM14odaea1ebHF1w0dUY02': { g: 'https://fabmunoz.gumroad.com/l/prompts-ia', h: 'https://pay.hotmart.com/Q109067380R' }
+  };
+  function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function sesion(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+
+  var link = document.querySelector('a[href^="https://buy.stripe.com/"]');
+  if (!link) return;
+  var BASE = link.getAttribute('href').split('?')[0];
+  var PID = BASE.split('/').pop();
+  if (!ALT[PID]) return;
+  var PROMO = BASE + '?prefilled_promo_code=VUELVE15';
+  function compro() { return !!leer('pc_compro_' + PID); }
+
+  var css2 = '.pc-bar{position:relative;z-index:9000;background:#fff7e6;border-bottom:1px solid #f1d7a6;color:#14213d;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding:12px 44px 12px 16px;text-align:center;font-size:.95rem;line-height:1.45}' +
+    '.pc-bar b{display:block;font-size:1.02rem;margin-bottom:4px}.pc-bar .pc-cta{display:inline-block;background:#2a9d8f;color:#fff!important;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 16px;margin:6px 0}' +
+    '.pc-bar small,.pc-of small{display:block;font-size:.84rem;color:#5b6777;margin-top:4px}.pc-bar small a,.pc-of small a{color:#14213d;font-weight:700}' +
+    '.pc-bar .pc-x,.pc-of .pc-x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:1.6rem;color:#8a94a3;cursor:pointer;line-height:1;padding:4px}' +
+    '.pc-ov2{position:fixed;inset:0;background:rgba(20,33,61,.45);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '.pc-of{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:24px 22px 20px;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#14213d;box-shadow:0 20px 50px rgba(0,0,0,.25);position:relative;text-align:center;line-height:1.45}' +
+    '.pc-of h3{margin:0 0 8px;font-size:1.2rem}.pc-of p{margin:0 0 12px;color:#5b6777;font-size:.93rem}' +
+    '.pc-of .pc-cta{display:block;background:#2a9d8f;color:#fff!important;text-decoration:none;font-weight:700;border-radius:12px;padding:13px;margin:4px 0 10px}' +
+    '.pc-of .pc-g{font-size:.78rem;color:#7a8494;margin-top:10px}' +
+    '@media (max-width:600px){.pc-bar{font-size:.85rem;padding:8px 40px 10px 12px}.pc-bar b{font-size:.95rem}.pc-bar .pc-cta{padding:7px 12px;margin:4px 0}.pc-ov2{align-items:flex-end;padding:0}.pc-of{border-radius:16px 16px 0 0;max-width:none;max-height:62vh;overflow:auto}}';
+  function estilos() {
+    if (document.getElementById('pc-css2')) return;
+    var s = document.createElement('style'); s.id = 'pc-css2'; s.textContent = css2; document.head.appendChild(s);
+  }
+  function alternativas() {
+    return '<small>¿Prefieres pagar en una plataforma que ya conoces? Compra en <a href="' + ALT[PID].g + '">Gumroad</a> (acepta PayPal) o en <a href="' + ALT[PID].h + '">Hotmart</a>.</small>';
+  }
+
+  function mostrarBarra() {
+    if (compro() || sesion('pc_bar_cerrada_' + PID) || document.querySelector('.pc-bar')) return;
+    estilos();
+    var b = document.createElement('div'); b.className = 'pc-bar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Oferta de regreso');
+    b.innerHTML = '<button class="pc-x" type="button" aria-label="Cerrar">×</button>' +
+      '<b>¿Te quedaste a medias? Termina tu compra con 15% de descuento</b>' +
+      '<a class="pc-cta" href="' + PROMO + '">Terminar con 15% de descuento</a>' +
+      alternativas() + '<small>Garantía de 7 días: si no te sirve, te devolvemos el 100%.</small>';
+    document.body.insertBefore(b, document.body.firstChild);
+    var arriba = window.scrollY < 40; /* si estaba arriba, que la barra quede a la vista (el ancla de scroll la empuja fuera) */
+    if (arriba) { window.scrollTo(0, 0); setTimeout(function () { if (window.scrollY <= b.offsetHeight + 10) window.scrollTo(0, 0); }, 60); }
+    b.querySelector('.pc-x').onclick = function () { b.remove(); sesion('pc_bar_cerrada_' + PID, '1'); };
+    guardar('pc_salida_visto', '1'); /* ya vio la oferta: no repetirla como aviso de salida */
+  }
+  var ovOferta = null;
+  function cerrarOferta() { if (ovOferta) { ovOferta.remove(); ovOferta = null; } }
+  function mostrarSalida() {
+    if (compro() || leer('pc_salida_visto') || document.querySelector('.pc-ov') || document.querySelector('.pc-bar')) return;
+    guardar('pc_salida_visto', '1');
+    estilos();
+    var ov = document.createElement('div'); ov.className = 'pc-ov2';
+    ov.innerHTML = '<div class="pc-of" role="dialog" aria-modal="true" aria-labelledby="pc-t2">' +
+      '<button class="pc-x" type="button" aria-label="Cerrar">×</button>' +
+      '<h3 id="pc-t2">Antes de irte: 15% de descuento</h3>' +
+      '<p>Si te interesa pero no te terminaba de convencer el precio, aquí lo tienes con 15% menos.</p>' +
+      '<a class="pc-cta" href="' + PROMO + '">Comprar con 15% de descuento</a>' + alternativas() +
+      '<p class="pc-g">Pago único · Garantía de 7 días: si no te sirve, te devolvemos el 100%.</p></div>';
+    document.body.appendChild(ov); ovOferta = ov;
+    ov.querySelector('.pc-x').onclick = cerrarOferta;
+    ov.addEventListener('click', function (e) { if (e.target === ov) cerrarOferta(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarOferta(); });
+  }
+
+  function revisarRegreso() { if (leer('pc_inicio_' + PID) && !compro()) mostrarBarra(); }
+  revisarRegreso();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) revisarRegreso(); });
+
+  if (compro() || leer('pc_salida_visto')) return;
+  var t0 = Date.now();
+  var movil = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  if (!movil) {
+    document.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget && e.clientY <= 0 && Date.now() - t0 > 8000) mostrarSalida();
+    });
+  } else {
+    var oculto = 0;
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { oculto = Date.now(); }
+      else if (oculto && Date.now() - oculto > 30000) { mostrarSalida(); }
+    });
+    var maxY = 0, lastY = window.scrollY, lastT = Date.now();
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, t = Date.now();
+      if (y > maxY) maxY = y;
+      var leyo = maxY > (document.documentElement.scrollHeight - window.innerHeight) * 0.5 && t - t0 > 15000;
+      var v = (lastY - y) / Math.max(t - lastT, 1); /* px por ms hacia arriba */
+      if (leyo && v > 2.5 && lastY - y > 120) mostrarSalida();
+      lastY = y; lastT = t;
+    }, { passive: true });
+  }
 })();
