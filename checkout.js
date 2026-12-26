@@ -8,7 +8,8 @@
   var PRODUCTOS = {
     '28E4gAdae8XabHF0rWdUY00': 'Kit Copiloto PO',
     '14A8wQ4DIddq8vtb6AdUY01': 'Ebook quincena',
-    '4gM14odaea1ebHF1w0dUY02': 'Pack 50 prompts IA'
+    '4gM14odaea1ebHF1w0dUY02': 'Pack 50 prompts IA',
+    'fZu6oI5HMehu2757UodUY03': 'Plantilla Presupuesto 2027'
   };
   var PRIV = 'https://fabmunozq.github.io/productoclaro/politicas.html#privacidad';
 
