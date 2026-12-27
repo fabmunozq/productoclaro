@@ -96,7 +96,8 @@
   var ALT = {
     '28E4gAdae8XabHF0rWdUY00': { g: 'https://fabmunoz.gumroad.com/l/kit-copiloto-po', h: 'https://pay.hotmart.com/G109031566R' },
     '14A8wQ4DIddq8vtb6AdUY01': { g: 'https://fabmunoz.gumroad.com/l/quincena', h: 'https://pay.hotmart.com/G109067256O' },
-    '4gM14odaea1ebHF1w0dUY02': { g: 'https://fabmunoz.gumroad.com/l/prompts-ia', h: 'https://pay.hotmart.com/Q109067380R' }
+    '4gM14odaea1ebHF1w0dUY02': { g: 'https://fabmunoz.gumroad.com/l/prompts-ia', h: 'https://pay.hotmart.com/Q109067380R' },
+    'fZu6oI5HMehu2757UodUY03': { g: 'https://fabmunoz.gumroad.com/l/presupuesto-2027', h: 'https://pay.hotmart.com/W109202916M' }
   };
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
