@@ -10,7 +10,8 @@
     '14A8wQ4DIddq8vtb6AdUY01': 'Ebook quincena',
     '4gM14odaea1ebHF1w0dUY02': 'Pack 50 prompts IA',
     'fZu6oI5HMehu2757UodUY03': 'Plantilla Presupuesto 2027',
-    '9B6fZieei8XacLJeiMdUY04': '30 días de actividades sin pantallas'
+    '9B6fZieei8XacLJeiMdUY04': '30 días de actividades sin pantallas',
+    '14A5kE8TYgpC3b92A4dUY05': 'Consultoría de producto'
   };
   var PRIV = 'https://fabmunozq.github.io/productoclaro/politicas.html#privacidad';
 
@@ -40,8 +41,8 @@
     var ov = document.createElement('div'); ov.className = 'pc-ov';
     ov.innerHTML = '<div class="pc-box" role="dialog" aria-modal="true" aria-labelledby="pc-t">' +
       '<button class="pc-x" type="button" aria-label="Cerrar">×</button>' +
-      '<h3 id="pc-t">¿A qué correo te lo mandamos?</h3>' +
-      '<p>Lo usamos para tu recibo y por si necesitas ayuda con la descarga. Luego sigues al pago seguro con Stripe.</p>' +
+      '<h3 id="pc-t">¿Cuál es tu correo?</h3>' +
+      '<p>Lo usamos para tu recibo y por si necesitas ayuda con tu compra. Luego sigues al pago seguro con Stripe.</p>' +
       '<form novalidate><input type="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required aria-label="Correo electrónico">' +
       '<p class="pc-err">Revisa tu correo, parece incompleto.</p>' +
       '<label><input type="checkbox" name="bol"> Quiero recibir el boletín de Producto Claro (máx. 2 al mes, me doy de baja cuando quiera).</label>' +
